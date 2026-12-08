@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Una pregunta para ti</title>
+<meta name="claude:search" content="Invitación interactiva a una cita en varios pasos: aceptar, elegir una categoría (sushi, café, helado, hamburguesas, restaurante, mall o plaza), ver lugares reales de Rancagua con mapa, escoger día y hora y dejar su correo para enviar la respuesta. Se personaliza con el nombre en el enlace. Parecida a una página de «date invitation».">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fbeff5;--card:#fffafc;--ink:#4a3f4f;--soft:#8c7f92;--accent:#f4a9c4;--line:#efdce8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a2430;--card:#352e3c;--ink:#f6ecf3;--soft:#c4b6cc;--accent:#f4b3cb;--line:#4a4054}}
+:root[data-theme="dark"]{--bg:#2a2430;--card:#352e3c;--ink:#f6ecf3;--soft:#c4b6cc;--accent:#f4b3cb;--line:#4a4054}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 20px;width:100%;max-width:440px;text-align:center}
+.step{display:none}.step.on{display:block}
+.eyebrow{font:600 12px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin:0 0 14px}
+h1,h2{margin:0 0 10px;line-height:1.15}h1{font-size:30px}h2{font-size:25px}
+p{color:var(--soft);margin:0 0 18px;line-height:1.5}
+.big{font-size:52px;margin-bottom:8px}
+button,.btn{font:600 16px system-ui,sans-serif;border:0;border-radius:14px;padding:14px 20px;cursor:pointer;text-decoration:none;display:inline-block;color:var(--ink);background:var(--line)}
+.primary{background:var(--accent);color:#4a2f3d}
+.row{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;min-height:56px}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.cats button{padding:12px 4px;font-size:14px;border:2px solid transparent;line-height:1.5}
+.cats button.sel{border-color:var(--accent);background:var(--card)}
+input{width:100%;font:16px system-ui,sans-serif;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:10px}
+.back{background:none;color:var(--soft);font-size:14px;margin-top:10px;padding:8px}
+.hint{font:13px system-ui,sans-serif;color:var(--soft)}
+.psst{margin-top:18px;font:13px system-ui,sans-serif;color:var(--soft)}
+.sign{margin-top:20px;font:13px system-ui,sans-serif;color:var(--soft)}
+.sign a{color:var(--soft)}
+#mapa{display:none;width:100%;height:200px;border:0;border-radius:14px;margin-bottom:10px}
+#lista{display:none;max-height:290px;overflow-y:auto;text-align:left;margin-bottom:10px}
+.pl{border:2px solid transparent;background:var(--bg);border-radius:14px;padding:11px 13px;margin-bottom:8px;cursor:pointer}
+.pl.sel{border-color:var(--accent)}
+.pl b{font-size:16px}
+.pl .m{font:12px system-ui,sans-serif;color:var(--soft);margin-top:3px}
+.pl .t{font:13px system-ui,sans-serif;margin-top:4px}
+#ver{display:none;margin-bottom:10px;font-size:14px;padding:10px 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0 12px}
+.chips button{padding:9px 14px;font-size:14px;border:2px solid transparent}
+.chips button.sel{border-color:var(--accent)}
+.carta{background:var(--bg);border:2px dashed var(--accent);border-radius:14px;padding:14px 16px;margin-bottom:14px;text-align:left;line-height:1.7}
+.carta .ct{text-align:center;font-weight:700;margin-bottom:6px}
+</style>
+</head>
+<body>
+<main class="card">
+
+<section class="step on" id="s1">
+  <p class="eyebrow">Una pequeña pregunta</p>
+  <h1>¿Quieres salir conmigo<span id="nm"></span>?</h1>
+  <p>Tengo un plan. Solo falta que digas que sí.</p>
+  <div class="row">
+    <button class="primary" onclick="go(2)">Sí, salgamos</button>
+    <button id="no">No</button>
+  </div>
+  <p class="psst">psst… humano, dile que sí 😼</p>
+</section>
+
+<section class="step" id="s2">
+  <p class="eyebrow">Paso 2 de 4</p>
+  <h2>¿Qué se te antoja?</h2>
+  <p>Elige una opción y después el lugar.</p>
+  <div class="cats" id="cats"></div>
+  <iframe id="mapa" title="Mapa" loading="lazy"></iframe>
+  <div id="lista"></div>
+  <a class="btn" id="ver" target="_blank" rel="noopener">Ver en Google Maps</a>
+  <input id="otro" placeholder="¿Otro lugar? Escríbelo aquí" style="display:none">
+  <p class="hint" id="nota" style="display:none">Valoraciones y precios según Google Maps. Revisa los horarios antes de ir.</p>
+  <button class="primary" onclick="next2()">Continuar →</button><br>
+  <button class="back" onclick="go(1)">← volver</button>
+</section>
+
+<section class="step" id="s3">
+  <p class="eyebrow">Paso 3 de 4</p>
+  <h2>¿Cuándo?</h2>
+  <p>Elige el día y la hora que quieras.</p>
+  <input type="date" id="fecha">
+  <div class="chips" id="horas"></div>
+  <input type="time" id="hora" value="17:30">
+  <button class="primary" onclick="next3()">Continuar →</button><br>
+  <button class="back" onclick="go(2)">← volver</button>
+</section>
+
+<section class="step" id="s4">
+  <p class="eyebrow">Paso 4 de 4</p>
+  <h2>Último paso</h2>
+  <p>Déjame tu correo y te llega la confirmación.</p>
+  <div id="carta"></div>
+  <input id="correo" type="email" inputmode="email" autocomplete="email" placeholder="Tu correo (opcional)">
+  <input id="quien" placeholder="Tu nombre (opcional)">
+  <button class="primary" id="conf" onclick="confirmar()">Confirmar</button><br>
+  <button class="back" onclick="go(3)">← volver</button>
+</section>
+
+<section class="step" id="s5">
+  <div class="big">🥂</div>
+  <h1>¡Listo!</h1>
+  <p id="okmsg">Ya me llegó tu respuesta.</p>
+  <div class="row"><a class="btn primary" id="cal" target="_blank" rel="noopener">📅 Agregar a mi calendario</a></div>
+  <p class="hint" style="margin-top:16px">Nos vemos 🙂</p>
+</section>
+
+<section class="step" id="s6">
+  <div class="big">😿</div>
+  <h2>Algo salió mal</h2>
+  <p>No pudimos enviar tu respuesta. Intenta de nuevo, por favor.</p>
+  <button class="primary" onclick="go(4)">Intentar de nuevo</button>
+</section>
+
+<div class="sign">— <span class="o"></span> · <a id="tel">📞 ¿Prefieres decírmelo a la cara?</a></div>
+</main>
+
+<script>
+var CONFIG={
+  tuNombre:"Enyerber",
+  tuCorreo:"enyerbertjesus73@gmail.com",
+  tuTelefono:"57938931135",
+  endpoint:"https://formspree.io/f/xdezkdvq",   // Pega aquí tu enlace de Formspree (https://formspree.io/f/xxxx) para que te llegue solo
+  horas:[["Almuerzo","13:30"],["Once","17:30"],["Cena","20:30"]]
+};
+var CATS=[["Sushi","🍣"],["Café","☕"],["Helado","🍦"],["Hamburguesas","🍔"],["Restaurante","🍽️"],["Mall","🛍️"],["Plaza","🌳"]];
+// Lugares reales de Rancagua (datos de Google Maps)
+var LUG={
+"Sushi":[
+{n:"El Patrón del Sushi (Cuevas)",t:"El clásico y económico, en pleno centro (cierra domingo)",r:"4.1",p:"$",d:"Cuevas 230",la:-34.1695356,lo:-70.7381909,id:"ChIJ-2euKUBDY5YRzP4VKfBw_HU"},
+{n:"Ikigai Sushi & Food",t:"Muy bien valorado, ambiente acogedor (cierra domingo)",r:"4.6",p:"$$",d:"Av. Circunvalación Pte. 630",la:-34.1664064,lo:-70.764623,id:"ChIJiUiESlJDY5YR1jAW6h38KcU"},
+{n:"Kami Sushi",t:"Opción económica en el centro, abre todos los días",r:"4.3",p:"$",d:"Av. Libertador Bernardo O'Higgins 430",la:-34.1657933,lo:-70.7405543,id:"ChIJn3JNSCBDY5YRN3pH2stQatU"},
+{n:"Sushi Sheik",t:"Sushi burger y jugos naturales (cierra domingo)",r:"4.1",p:"$$",d:"José Domingo Mujica 525",la:-34.167578,lo:-70.7421003,id:"ChIJZ_P9IRVDY5YRFSSEQUlZx84"}
+],
+"Café":[
+{n:"Café Kupa",t:"Café de especialidad en el centro (cierra domingo)",r:"4.8",p:"$$",d:"Gamero 440",la:-34.1726,lo:-70.74178,id:"ChIJRfTidWZDY5YRV58TuX7z8Pc"},
+{n:"Cafetería Estado",t:"Acogedor y de precios bajos (cierra domingo)",r:"4.9",p:"$$",d:"Estado 653, local 1",la:-34.1731481,lo:-70.7414257,id:"ChIJJVguNLhDY5YRVksFCmvSR0I"},
+{n:"Tregül Café",t:"Tranquilo, con juegos de mesa (cierra domingo)",r:"4.7",p:"$$",d:"Almarza 719",la:-34.1742873,lo:-70.7388622,id:"ChIJT6nDZYVDY5YRD75fvGZo2yo"},
+{n:"LaBoheme Café",t:"Café con jardín, abierto todos los días",r:"4.6",p:"$$",d:"Guillermo Saavedra 276",la:-34.1793705,lo:-70.7123719,id:"ChIJxwH55H5FY5YRxaMr6Zj6bMQ"}
+],
+"Helado":[
+{n:"Heladería Klaus",t:"Un clásico de Rancagua, abre todos los días",r:"4.6",p:"$",d:"Cachapoal 95",la:-34.1755352,lo:-70.7423401,id:"ChIJJ_XyNT9DY5YRcuZP7E9bpzQ"},
+{n:"Sabores Van Treek",t:"Helados cremosos y galletas estilo Nueva York",r:"4.9",p:"$",d:"Pasaje Uno 662, local B",la:-34.1619465,lo:-70.7425667,id:"ChIJ-daVgiZDY5YRmPjRu0vgQ_U"},
+{n:"La Pausa Gelateria",t:"Gelato artesanal con muchos sabores",r:"4.9",p:"$",d:"Javiera Carrera 1088, local 4",la:-34.1893843,lo:-70.7219531,id:"ChIJ984M_nddY5YRrTRDaap5PkY"},
+{n:"Focacceria Pizza y Helados",t:"Pizza delgada y helado artesanal",r:"4.4",p:"$$",d:"Gabriela Mistral 616",la:-34.1749343,lo:-70.7305107,id:"ChIJAe8JWgBDY5YRaxN-6Tu2TTk"}
+],
+"Hamburguesas":[
+{n:"La Orden 66 Burgeria",t:"Hamburguesas con temática de Star Wars",r:"4.8",p:"$$",d:"Cachapoal 430",la:-34.179538,lo:-70.7448235,id:"ChIJF6FgFPxDY5YRNYsTK2ARcI0"},
+{n:"Just Burger",t:"Hamburguesas con terraza",r:"4.6",p:"$$",d:"Miguel Ramírez 1550, local 22",la:-34.1764134,lo:-70.7051416,id:"ChIJbxyNO4hFY5YRvUdsD5wpgg4"},
+{n:"La Pamplona",t:"Hamburguesas y cervezas, porciones grandes (cierra domingo)",r:"4.2",p:"$$",d:"Almarza 495",la:-34.1715085,lo:-70.738263,id:"ChIJwTsoUUBDY5YRjmUc3G2GX48"}
+],
+"Restaurante":[
+{n:"Magari",t:"Fusión asiática y sushi, ambiente elegante",r:"4.8",p:"$$",d:"Campos 544",la:-34.1717491,lo:-70.7421417,id:"ChIJ1Rzgx9hDY5YRyztHjHS5Nes"},
+{n:"Restobar de Don Teo",t:"Comida peruana dentro de un vagón de tren",r:"4.7",p:"$$",d:"Av. Capitán Antonio Millán 549",la:-34.1746861,lo:-70.7438264,id:"ChIJddcs2j5DY5YRGFI5KPOFIpU"},
+{n:"NOMAD",t:"Tapas españolas en un lugar acogedor (cierra domingo)",r:"4.7",p:"$$",d:"O'Carrol 641",la:-34.1709022,lo:-70.744275,id:"ChIJ5RrDz8BDY5YRjxN6AxGRU84"},
+{n:"Mister Patata",t:"Food truck con mesas y juegos, muy económico",r:"4.9",p:"$",d:"Cachapoal 1145",la:-34.1849242,lo:-70.7491034,id:"ChIJT4GnzglDY5YRQR9rl7dYY5Q"}
+],
+"Mall":[
+{n:"Open Plaza Rancagua",t:"Centro comercial en el centro, con cafés y locales de comida",r:"4.3",p:"$",d:"Estado 235",la:-34.1684215,lo:-70.7404815,id:"ChIJ1wnvSxVDY5YRtRbeeZ-865Q"},
+{n:"Mall Patio Rancagua",t:"Centro comercial céntrico, cerca de Cuevas",r:"4.3",p:"$",d:"Cuevas 483",la:-34.168823,lo:-70.741552,id:"ChIJcfvPMxVDY5YR8PcwhzQQVZA"},
+{n:"Rancagua Outlet Mall",t:"Outlet con patio de comidas y food trucks",r:"3.9",p:"$",d:"Kennedy 2702",la:-34.1368236,lo:-70.7308854,id:"ChIJMzClbgBDY5YRUnePXrtkFV4"},
+{n:"Patio de Comidas Mall Plaza América",t:"Patio de comidas con variedad de locales rápidos",r:"3.0",p:"$",d:"Costa Rica 22",la:-34.1729434,lo:-70.7159801,id:"ChIJaakiLABFY5YRAY0YstDeRTE"}
+],
+"Plaza":[
+{n:"Plaza de los Enamorados",t:"Plaza Fray Camilo Henríquez: renovada, con sombra y bancas, cerca de cafés",r:"4.4",p:"Gratis",d:"Cuevas 659",la:-34.1684184,lo:-70.7443772,id:"ChIJG1SpuhVDY5YRrQC9e95x7I4"},
+{n:"Plaza de los Héroes",t:"La plaza principal de Rancagua, en el centro histórico",r:"",p:"Gratis",d:"Centro de Rancagua",la:-34.170331,lo:-70.740658,id:"ChIJPasE-T9DY5YRTmgm-fhFn_s"},
+{n:"Plaza Villa Triana",t:"Tranquila, con actividades los fines de semana",r:"4.7",p:"Gratis",d:"Av. Central 211",la:-34.1785823,lo:-70.7128758,id:"ChIJ2yNC4qhEY5YRglFx3ifjDTI"},
+{n:"Parque Koke",t:"Espacio verde para caminar y relajarse",r:"4.5",p:"Gratis",d:"Koke",la:-34.1672186,lo:-70.7541519,id:"ChIJ7bl6ixlDY5YRoNH4JgPGJB4"}
+]};
+var S={tipo:"",lugar:"",dir:"",id:"",fecha:"",hora:"17:30"};
+var $=function(i){return document.getElementById(i)};
+var para=(new URLSearchParams(location.search).get("para")||"").trim();
+if(para){$("nm").textContent=", "+para}
+document.querySelectorAll(".o").forEach(function(e){e.textContent=CONFIG.tuNombre});
+$("tel").href="tel:+"+CONFIG.tuTelefono;
+function go(n){document.querySelectorAll(".step").forEach(function(s){s.classList.remove("on")});$("s"+n).classList.add("on")}
+
+var no=$("no"),dodges=0;
+var frases=["Casi, pero no","Ese no es el botón","Mejor piénsalo de nuevo","Nadie dijo que fuera opcional","Eso fue un tal vez","Se te resbaló el dedo","Dale, que no muerdo","Prueba con el otro","No te creo","Va a ser divertido, confía"];
+function dodge(e){e.preventDefault();dodges++;
+  no.style.transform="translate("+(Math.random()-.5)*160+"px,"+(Math.random()-.5)*80+"px)";
+  no.textContent=frases[(dodges-1)%frases.length]}
+no.addEventListener("mouseover",dodge);no.addEventListener("click",dodge);no.addEventListener("touchstart",dodge);
+
+function gmaps(n,d,id){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(n+" "+d+" Rancagua")+(id?"&query_place_id="+id:"")}
+function setMap(la,lo,marker){
+  var b=[lo-.007,la-.0045,lo+.007,la+.0045].join(",");
+  $("mapa").src="https://www.openstreetmap.org/export/embed.html?bbox="+b+"&layer=mapnik"+(marker?"&marker="+la+","+lo:"")}
+
+CATS.forEach(function(c){
+  var b=document.createElement("button");b.innerHTML=c[1]+"<br>"+c[0];b.dataset.k=c[0];
+  b.onclick=function(){pickType(b)};$("cats").appendChild(b)});
+
+function pickType(b){
+  document.querySelectorAll(".cats button").forEach(function(x){x.classList.remove("sel")});
+  b.classList.add("sel");S.tipo=b.dataset.k;S.lugar="";S.dir="";S.id="";
+  $("ver").style.display="none";$("otro").value="";
+  $("mapa").style.display="block";$("lista").style.display="block";$("otro").style.display="block";$("nota").style.display="block";
+  var L=$("lista");L.innerHTML="";L.scrollTop=0;
+  var arr=LUG[S.tipo];
+  var cla=0,clo=0;arr.forEach(function(p){cla+=p.la;clo+=p.lo});
+  setMap(cla/arr.length,clo/arr.length,false);
+  arr.forEach(function(p){
+    var c=document.createElement("div");c.className="pl";
+    c.innerHTML="<b></b><div class='t'></div><div class='m'></div>";
+    c.children[0].textContent=p.n;c.children[1].textContent=p.t;
+    c.children[2].textContent=(p.r?"★ "+p.r+" · ":"")+p.p+" · "+p.d;
+    c.onclick=function(){
+      document.querySelectorAll(".pl").forEach(function(x){x.classList.remove("sel")});
+      c.classList.add("sel");S.lugar=p.n;S.dir=p.d;S.id=p.id;$("otro").value="";
+      setMap(p.la,p.lo,true);
+      $("ver").href=gmaps(p.n,p.d,p.id);$("ver").style.display="inline-block"};
+    L.appendChild(c)});
+}
+function next2(){
+  var o=$("otro").value.trim();
+  if(o){S.lugar=o;S.dir="";S.id=""}
+  if(!S.tipo||!S.lugar){alert("Elige una opción y un lugar");return}
+  go(3)}
+
+CONFIG.horas.forEach(function(h){var c=document.createElement("button");c.textContent=h[0]+" · "+h[1];
+  c.onclick=function(){document.querySelectorAll("#horas button").forEach(function(x){x.classList.remove("sel")});c.classList.add("sel");$("hora").value=h[1]};
+  $("horas").appendChild(c)});
+$("fecha").min=new Date().toISOString().slice(0,10);
+function next3(){
+  S.fecha=$("fecha").value;S.hora=$("hora").value;
+  if(!S.fecha||!S.hora){alert("Elige día y hora");return}
+  var f=new Date(S.fecha+"T"+S.hora);
+  var cd=$("carta");cd.innerHTML="";
+  var t=document.createElement("div");t.className="ct";t.textContent="Así quedó nuestro plan";cd.appendChild(t);
+  [["Plan",S.tipo],["Lugar",S.lugar+(S.dir?" · "+S.dir:"")],["Día",f.toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long"})],["Hora",S.hora]].forEach(function(x){
+    var r=document.createElement("div"),b=document.createElement("b");b.textContent=x[0]+": ";r.appendChild(b);r.appendChild(document.createTextNode(x[1]));cd.appendChild(r)});
+  go(4)}
+
+function datos(){
+  var n=$("quien").value.trim()||para||"";
+  return {nombre:n,email:$("correo").value.trim(),plan:S.tipo,lugar:S.lugar,direccion:S.dir,mapa:gmaps(S.lugar,S.dir,S.id),fecha:S.fecha,hora:S.hora}}
+function mailLink(d){
+  var cuerpo="Hola "+CONFIG.tuNombre+",\n\nAcepto la invitación.\n\nPlan: "+d.plan+"\nLugar: "+d.lugar+(d.direccion?" ("+d.direccion+")":"")+"\nMapa: "+d.mapa+"\nDía: "+d.fecha+"\nHora: "+d.hora+(d.email?"\nMi correo: "+d.email:"")+(d.nombre?"\n\n— "+d.nombre:"");
+  return "mailto:"+CONFIG.tuCorreo+"?subject="+encodeURIComponent("¡Dijo que sí!"+(d.nombre?" "+d.nombre:""))+"&body="+encodeURIComponent(cuerpo)}
+function calLink(d){
+  var p=function(x){return String(x).padStart(2,"0")};
+  var ini=d.fecha.replace(/-/g,"")+"T"+d.hora.replace(":","")+"00";
+  var f=new Date(d.fecha+"T"+d.hora);f.setHours(f.getHours()+2);
+  var fin=f.getFullYear()+p(f.getMonth()+1)+p(f.getDate())+"T"+p(f.getHours())+p(f.getMinutes())+"00";
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Salida con "+CONFIG.tuNombre)+"&dates="+ini+"/"+fin+"&location="+encodeURIComponent(d.lugar+" "+d.direccion+" Rancagua")}
+
+function confirmar(){
+  var d=datos();
+  if(d.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){alert("Escribe un correo válido");return}
+  $("cal").href=calLink(d);
+  if(!CONFIG.endpoint){
+    $("okmsg").innerHTML="Se abrió tu correo con la respuesta lista. Solo falta que le des a enviar. Si no se abrió, <a href='"+mailLink(d)+"'>toca aquí</a>.";
+    go(5);location.href=mailLink(d);return}
+  var b=$("conf");b.disabled=true;b.textContent="Enviando…";
+  fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+    body:JSON.stringify({_subject:"¡Dijo que sí!"+(d.nombre?" "+d.nombre:""),nombre:d.nombre,email:d.email||undefined,plan:d.plan,lugar:d.lugar,direccion:d.direccion,mapa:d.mapa,fecha:d.fecha,hora:d.hora})})
+  .then(function(r){if(!r.ok)throw 0;$("okmsg").textContent="Ya me llegó tu respuesta.";go(5)})
+  .catch(function(){go(6)})
+  .then(function(){b.disabled=false;b.textContent="Confirmar"});
+}
+</script>
+</body>
+</html>
