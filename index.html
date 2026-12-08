@@ -3,46 +3,65 @@
 <head>
 <meta charset="utf-8">
 <title>Una pregunta para ti</title>
-<meta name="claude:search" content="Invitación interactiva a una cita en varios pasos: aceptar, elegir una categoría (sushi, café, helado, hamburguesas, restaurante, mall o plaza), ver lugares reales de Rancagua con mapa, escoger día y hora y dejar su correo para enviar la respuesta. Se personaliza con el nombre en el enlace. Parecida a una página de «date invitation».">
+<meta name="claude:search" content="Invitación interactiva a una cita en varios pasos: aceptar, elegir categoría (sushi, café, helado, hamburguesas, comida rápida, restaurante, mall o plaza), ver lugares reales de Rancagua con mapa, elegir fecha en un calendario y hora, y dejar su correo para enviar la respuesta. Diseño crema y rosa con letra serif. Parecida a una «date invitation».">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbeff5;--card:#fffafc;--ink:#4a3f4f;--soft:#8c7f92;--accent:#f4a9c4;--line:#efdce8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a2430;--card:#352e3c;--ink:#f6ecf3;--soft:#c4b6cc;--accent:#f4b3cb;--line:#4a4054}}
-:root[data-theme="dark"]{--bg:#2a2430;--card:#352e3c;--ink:#f6ecf3;--soft:#c4b6cc;--accent:#f4b3cb;--line:#4a4054}
+:root{--bg:#f6efe9;--card:#fbf7f3;--ink:#3b2a2f;--soft:#8a7479;--rose:#b94f6f;--rose2:#f0d9df;--line:#e6d9d2;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#241c1f;--card:#2d2427;--ink:#f3e8ea;--soft:#bba8ad;--rose:#d4698a;--rose2:#4a2f39;--line:#43363a;--on:#2a1a20}}
+:root[data-theme="dark"]{--bg:#241c1f;--card:#2d2427;--ink:#f3e8ea;--soft:#bba8ad;--rose:#d4698a;--rose2:#4a2f39;--line:#43363a;--on:#2a1a20}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 20px;width:100%;max-width:440px;text-align:center}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Playfair Display",Georgia,"Times New Roman",serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px 20px;width:100%;max-width:440px;text-align:center;box-shadow:0 12px 40px rgba(120,60,80,.10)}
 .step{display:none}.step.on{display:block}
-.eyebrow{font:600 12px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin:0 0 14px}
-h1,h2{margin:0 0 10px;line-height:1.15}h1{font-size:30px}h2{font-size:25px}
-p{color:var(--soft);margin:0 0 18px;line-height:1.5}
+.eyebrow{font:600 11px/1 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);margin:0 0 14px}
+h1,h2{margin:0 0 10px;line-height:1.15;font-weight:600}h1{font-size:32px}h2{font-size:27px}
+p{color:var(--soft);margin:0 0 18px;line-height:1.55;font-family:system-ui,sans-serif;font-size:15px}
 .big{font-size:52px;margin-bottom:8px}
-button,.btn{font:600 16px system-ui,sans-serif;border:0;border-radius:14px;padding:14px 20px;cursor:pointer;text-decoration:none;display:inline-block;color:var(--ink);background:var(--line)}
-.primary{background:var(--accent);color:#4a2f3d}
+button,.btn{font:600 16px system-ui,sans-serif;border:0;border-radius:999px;padding:14px 24px;cursor:pointer;text-decoration:none;display:inline-block;color:var(--ink);background:var(--rose2)}
+.primary{background:var(--rose);color:var(--on);box-shadow:0 8px 20px rgba(185,79,111,.28)}
 .row{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;min-height:56px}
 .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-.cats button{padding:12px 4px;font-size:14px;border:2px solid transparent;line-height:1.5}
-.cats button.sel{border-color:var(--accent);background:var(--card)}
-input{width:100%;font:16px system-ui,sans-serif;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:10px}
+.cats button{padding:12px 4px;font-size:13px;border:2px solid transparent;line-height:1.5;border-radius:16px;background:var(--bg)}
+.cats button.sel{border-color:var(--rose);background:var(--rose2)}
+input,select{width:100%;font:16px system-ui,sans-serif;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:10px}
+.lab{font:600 11px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);text-align:left;margin:4px 0 6px}
 .back{background:none;color:var(--soft);font-size:14px;margin-top:10px;padding:8px}
 .hint{font:13px system-ui,sans-serif;color:var(--soft)}
 .psst{margin-top:18px;font:13px system-ui,sans-serif;color:var(--soft)}
 .sign{margin-top:20px;font:13px system-ui,sans-serif;color:var(--soft)}
 .sign a{color:var(--soft)}
-#mapa{display:none;width:100%;height:200px;border:0;border-radius:14px;margin-bottom:10px}
+#mapa{display:none;width:100%;height:200px;border:0;border-radius:16px;margin-bottom:10px}
 #lista{display:none;max-height:290px;overflow-y:auto;text-align:left;margin-bottom:10px}
-.pl{border:2px solid transparent;background:var(--bg);border-radius:14px;padding:11px 13px;margin-bottom:8px;cursor:pointer}
-.pl.sel{border-color:var(--accent)}
-.pl b{font-size:16px}
+.pl{border:2px solid transparent;background:var(--bg);border-radius:16px;padding:11px 14px;margin-bottom:8px;cursor:pointer}
+.pl.sel{border-color:var(--rose);background:var(--rose2)}
+.pl b{font-size:16px;font-weight:600}
 .pl .m{font:12px system-ui,sans-serif;color:var(--soft);margin-top:3px}
 .pl .t{font:13px system-ui,sans-serif;margin-top:4px}
-#ver{display:none;margin-bottom:10px;font-size:14px;padding:10px 16px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0 12px}
-.chips button{padding:9px 14px;font-size:14px;border:2px solid transparent}
-.chips button.sel{border-color:var(--accent)}
-.carta{background:var(--bg);border:2px dashed var(--accent);border-radius:14px;padding:14px 16px;margin-bottom:14px;text-align:left;line-height:1.7}
-.carta .ct{text-align:center;font-weight:700;margin-bottom:6px}
+#ver{display:none;margin-bottom:10px;font-size:14px;padding:10px 18px}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal-h b{font-size:18px;font-weight:600}
+.cal-h button{padding:6px 14px;font-size:18px}
+.dow,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dow span{font:600 11px system-ui,sans-serif;color:var(--soft);padding:6px 0}
+.days button{padding:0;height:38px;font:500 15px "Playfair Display",Georgia,serif;background:none;border-radius:12px;border:2px solid transparent;color:var(--ink)}
+.days button.today{border-color:var(--line)}
+.days button.sel{background:var(--rose);color:var(--on)}
+.days button:disabled{color:var(--soft);opacity:.35;cursor:default}
+.hm{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px}
+.hm select{width:84px;text-align:center;font:600 22px "Playfair Display",Georgia,serif;margin:0;padding:10px 6px;appearance:none;-webkit-appearance:none}
+.hm span{font-size:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips button{padding:10px 14px;font-size:13px;border:1px solid var(--line);background:var(--card)}
+.chips button.sel{background:var(--rose);color:var(--on);border-color:var(--rose)}
+.carta{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:6px 16px;margin-bottom:14px}
+.carta div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);text-align:right}
+.carta div:last-child{border-bottom:0}
+.carta span{font:600 11px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);text-align:left;flex:none}
+.carta b{font-weight:500;font-size:16px}
 </style>
 </head>
 <body>
@@ -62,7 +81,7 @@ input{width:100%;font:16px system-ui,sans-serif;padding:13px;border-radius:12px;
 <section class="step" id="s2">
   <p class="eyebrow">Paso 2 de 4</p>
   <h2>¿Qué se te antoja?</h2>
-  <p>Elige una opción y después el lugar.</p>
+  <p>Tú eliges, yo me encargo del resto.</p>
   <div class="cats" id="cats"></div>
   <iframe id="mapa" title="Mapa" loading="lazy"></iframe>
   <div id="lista"></div>
@@ -77,9 +96,17 @@ input{width:100%;font:16px system-ui,sans-serif;padding:13px;border-radius:12px;
   <p class="eyebrow">Paso 3 de 4</p>
   <h2>¿Cuándo?</h2>
   <p>Elige el día y la hora que quieras.</p>
-  <input type="date" id="fecha">
-  <div class="chips" id="horas"></div>
-  <input type="time" id="hora" value="17:30">
+  <div class="box">
+    <div class="cal-h"><button onclick="mes(-1)" aria-label="Mes anterior">‹</button><b id="mesT"></b><button onclick="mes(1)" aria-label="Mes siguiente">›</button></div>
+    <div class="dow"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+    <div class="days" id="dias"></div>
+  </div>
+  <div class="box">
+    <div class="lab">Hora</div>
+    <div class="hm"><select id="hh" onchange="horaCambio()"></select><span>:</span><select id="mm" onchange="horaCambio()"></select></div>
+    <div class="chips" id="horas"></div>
+  </div>
+  <p class="hint" id="elige">Elige un día</p>
   <button class="primary" onclick="next3()">Continuar →</button><br>
   <button class="back" onclick="go(2)">← volver</button>
 </section>
@@ -88,9 +115,9 @@ input{width:100%;font:16px system-ui,sans-serif;padding:13px;border-radius:12px;
   <p class="eyebrow">Paso 4 de 4</p>
   <h2>Último paso</h2>
   <p>Déjame tu correo y te llega la confirmación.</p>
-  <div id="carta"></div>
-  <input id="correo" type="email" inputmode="email" autocomplete="email" placeholder="Tu correo (opcional)">
+  <input id="correo" type="email" inputmode="email" autocomplete="email" placeholder="Tu correo">
   <input id="quien" placeholder="Tu nombre (opcional)">
+  <div class="carta" id="carta"></div>
   <button class="primary" id="conf" onclick="confirmar()">Confirmar</button><br>
   <button class="back" onclick="go(3)">← volver</button>
 </section>
@@ -118,10 +145,10 @@ var CONFIG={
   tuNombre:"Enyerber",
   tuCorreo:"enyerbertjesus73@gmail.com",
   tuTelefono:"57938931135",
-  endpoint:"https://formspree.io/f/xdezkdvq",   // Pega aquí tu enlace de Formspree (https://formspree.io/f/xxxx) para que te llegue solo
+  endpoint:"https://formspree.io/f/xdezkdvq",
   horas:[["Almuerzo","13:30"],["Once","17:30"],["Cena","20:30"]]
 };
-var CATS=[["Sushi","🍣"],["Café","☕"],["Helado","🍦"],["Hamburguesas","🍔"],["Restaurante","🍽️"],["Mall","🛍️"],["Plaza","🌳"]];
+var CATS=[["Sushi","🍣"],["Café","☕"],["Helado","🍦"],["Hamburguesas","🍔"],["Comida rápida","🍟"],["Restaurante","🍽️"],["Mall","🛍️"],["Plaza","🌳"]];
 // Lugares reales de Rancagua (datos de Google Maps)
 var LUG={
 "Sushi":[
@@ -147,6 +174,14 @@ var LUG={
 {n:"Just Burger",t:"Hamburguesas con terraza",r:"4.6",p:"$$",d:"Miguel Ramírez 1550, local 22",la:-34.1764134,lo:-70.7051416,id:"ChIJbxyNO4hFY5YRvUdsD5wpgg4"},
 {n:"La Pamplona",t:"Hamburguesas y cervezas, porciones grandes (cierra domingo)",r:"4.2",p:"$$",d:"Almarza 495",la:-34.1715085,lo:-70.738263,id:"ChIJwTsoUUBDY5YRjmUc3G2GX48"}
 ],
+"Comida rápida":[
+{n:"KFC (Campos)",t:"Pollo frito en el centro, abre todos los días",r:"4.6",p:"$",d:"Campos 204",la:-34.1684684,lo:-70.7413748,id:"ChIJ8ZdPOBVDY5YRPO7RJ_6bdWc"},
+{n:"McDonald's (Miguel Ramírez)",t:"Abre hasta muy tarde, casi las 24 horas",r:"3.9",p:"$",d:"Miguel Ramírez 689",la:-34.1736453,lo:-70.7168144,id:"ChIJp0dzj1hDY5YRCxM7Pg9EM_s"},
+{n:"Burger King (Mall Patio)",t:"Dentro del Mall Patio, en el centro",r:"3.0",p:"$",d:"Cuevas 483, local 207",la:-34.168823,lo:-70.741552,id:"ChIJ8ZdPOBVDY5YRhVYxnhrbO3o"},
+{n:"Tarragona (Mall Las Américas)",t:"Sándwiches y papas dentro de Mall Las Américas",r:"3.4",p:"$$",d:"Nueva Alberto Einstein 290, local 310",la:-34.1739273,lo:-70.7181863,id:"ChIJkRG2aadEY5YRSLPNzQM7vK4"},
+{n:"Tarragona (Mall Patio)",t:"Sándwiches y papas dentro del Mall Patio",r:"2.5",p:"$",d:"Cuevas 483",la:-34.1687859,lo:-70.7416999,id:"ChIJS7OwE5tDY5YRilZsnAF0Nz0"},
+{n:"Doggis",t:"Completos, papas y helados",r:"3.7",p:"$",d:"Nueva Alberto Einstein 287",la:-34.1726218,lo:-70.7159317,id:"ChIJY9Z6wVhDY5YRyO80UNxgMGs"}
+],
 "Restaurante":[
 {n:"Magari",t:"Fusión asiática y sushi, ambiente elegante",r:"4.8",p:"$$",d:"Campos 544",la:-34.1717491,lo:-70.7421417,id:"ChIJ1Rzgx9hDY5YRyztHjHS5Nes"},
 {n:"Restobar de Don Teo",t:"Comida peruana dentro de un vagón de tren",r:"4.7",p:"$$",d:"Av. Capitán Antonio Millán 549",la:-34.1746861,lo:-70.7438264,id:"ChIJddcs2j5DY5YRGFI5KPOFIpU"},
@@ -167,6 +202,7 @@ var LUG={
 ]};
 var S={tipo:"",lugar:"",dir:"",id:"",fecha:"",hora:"17:30"};
 var $=function(i){return document.getElementById(i)};
+var p2=function(x){return String(x).padStart(2,"0")};
 var para=(new URLSearchParams(location.search).get("para")||"").trim();
 if(para){$("nm").textContent=", "+para}
 document.querySelectorAll(".o").forEach(function(e){e.textContent=CONFIG.tuNombre});
@@ -195,8 +231,7 @@ function pickType(b){
   $("ver").style.display="none";$("otro").value="";
   $("mapa").style.display="block";$("lista").style.display="block";$("otro").style.display="block";$("nota").style.display="block";
   var L=$("lista");L.innerHTML="";L.scrollTop=0;
-  var arr=LUG[S.tipo];
-  var cla=0,clo=0;arr.forEach(function(p){cla+=p.la;clo+=p.lo});
+  var arr=LUG[S.tipo],cla=0,clo=0;arr.forEach(function(p){cla+=p.la;clo+=p.lo});
   setMap(cla/arr.length,clo/arr.length,false);
   arr.forEach(function(p){
     var c=document.createElement("div");c.className="pl";
@@ -216,43 +251,67 @@ function next2(){
   if(!S.tipo||!S.lugar){alert("Elige una opción y un lugar");return}
   go(3)}
 
-CONFIG.horas.forEach(function(h){var c=document.createElement("button");c.textContent=h[0]+" · "+h[1];
-  c.onclick=function(){document.querySelectorAll("#horas button").forEach(function(x){x.classList.remove("sel")});c.classList.add("sel");$("hora").value=h[1]};
+// Calendario
+var hoy=new Date();hoy.setHours(0,0,0,0);
+var vm=hoy.getMonth(),vy=hoy.getFullYear();
+function ymd(y,m,d){return y+"-"+p2(m+1)+"-"+p2(d)}
+function dibujaCal(){
+  var t=new Date(vy,vm,1).toLocaleDateString("es",{month:"long",year:"numeric"});
+  $("mesT").textContent=t.charAt(0).toUpperCase()+t.slice(1);
+  var D=$("dias");D.innerHTML="";
+  var off=(new Date(vy,vm,1).getDay()+6)%7,n=new Date(vy,vm+1,0).getDate();
+  for(var i=0;i<off;i++){D.appendChild(document.createElement("span"))}
+  for(var d=1;d<=n;d++){(function(d){
+    var b=document.createElement("button");b.textContent=d;
+    var dt=new Date(vy,vm,d),k=ymd(vy,vm,d);
+    if(dt<hoy)b.disabled=true;
+    if(dt.getTime()===hoy.getTime())b.classList.add("today");
+    if(S.fecha===k)b.classList.add("sel");
+    b.onclick=function(){S.fecha=k;$("elige").textContent=new Date(vy,vm,d).toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long"});dibujaCal()};
+    D.appendChild(b)})(d)}
+}
+function mes(x){vm+=x;if(vm<0){vm=11;vy--}if(vm>11){vm=0;vy++}dibujaCal()}
+for(var h=0;h<24;h++){var o=document.createElement("option");o.value=p2(h);o.textContent=p2(h);$("hh").appendChild(o)}
+for(var m=0;m<60;m+=5){var o2=document.createElement("option");o2.value=p2(m);o2.textContent=p2(m);$("mm").appendChild(o2)}
+$("hh").value="17";$("mm").value="30";
+function marcaChips(){document.querySelectorAll("#horas button").forEach(function(x){x.classList.toggle("sel",x.dataset.h===$("hh").value+":"+$("mm").value)})}
+function horaCambio(){S.hora=$("hh").value+":"+$("mm").value;marcaChips()}
+CONFIG.horas.forEach(function(h){var c=document.createElement("button");c.textContent=h[0]+" · "+h[1];c.dataset.h=h[1];
+  c.onclick=function(){var a=h[1].split(":");$("hh").value=a[0];$("mm").value=a[1];horaCambio()};
   $("horas").appendChild(c)});
-$("fecha").min=new Date().toISOString().slice(0,10);
+marcaChips();dibujaCal();
+
 function next3(){
-  S.fecha=$("fecha").value;S.hora=$("hora").value;
-  if(!S.fecha||!S.hora){alert("Elige día y hora");return}
-  var f=new Date(S.fecha+"T"+S.hora);
-  var cd=$("carta");cd.innerHTML="";
-  var t=document.createElement("div");t.className="ct";t.textContent="Así quedó nuestro plan";cd.appendChild(t);
-  [["Plan",S.tipo],["Lugar",S.lugar+(S.dir?" · "+S.dir:"")],["Día",f.toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long"})],["Hora",S.hora]].forEach(function(x){
-    var r=document.createElement("div"),b=document.createElement("b");b.textContent=x[0]+": ";r.appendChild(b);r.appendChild(document.createTextNode(x[1]));cd.appendChild(r)});
+  if(!S.fecha){alert("Elige un día en el calendario");return}
+  S.hora=$("hh").value+":"+$("mm").value;
+  var f=new Date(S.fecha+"T"+S.hora),cd=$("carta");cd.innerHTML="";
+  var fl=f.toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long"});
+  [["Plan",S.tipo],["Lugar",S.lugar],["Fecha",fl.charAt(0).toUpperCase()+fl.slice(1)],["Hora",S.hora]].forEach(function(x){
+    var r=document.createElement("div"),a=document.createElement("span"),b=document.createElement("b");
+    a.textContent=x[0];b.textContent=x[1];r.appendChild(a);r.appendChild(b);cd.appendChild(r)});
   go(4)}
 
 function datos(){
-  var n=$("quien").value.trim()||para||"";
-  return {nombre:n,email:$("correo").value.trim(),plan:S.tipo,lugar:S.lugar,direccion:S.dir,mapa:gmaps(S.lugar,S.dir,S.id),fecha:S.fecha,hora:S.hora}}
+  return {nombre:$("quien").value.trim()||para||"",email:$("correo").value.trim(),plan:S.tipo,lugar:S.lugar,direccion:S.dir,mapa:gmaps(S.lugar,S.dir,S.id),fecha:S.fecha,hora:S.hora}}
 function mailLink(d){
-  var cuerpo="Hola "+CONFIG.tuNombre+",\n\nAcepto la invitación.\n\nPlan: "+d.plan+"\nLugar: "+d.lugar+(d.direccion?" ("+d.direccion+")":"")+"\nMapa: "+d.mapa+"\nDía: "+d.fecha+"\nHora: "+d.hora+(d.email?"\nMi correo: "+d.email:"")+(d.nombre?"\n\n— "+d.nombre:"");
+  var cuerpo="Hola "+CONFIG.tuNombre+",\n\nAcepto la invitación.\n\nPlan: "+d.plan+"\nLugar: "+d.lugar+(d.direccion?" ("+d.direccion+")":"")+"\nMapa: "+d.mapa+"\nDía: "+d.fecha+"\nHora: "+d.hora+"\nMi correo: "+d.email+(d.nombre?"\n\n— "+d.nombre:"");
   return "mailto:"+CONFIG.tuCorreo+"?subject="+encodeURIComponent("¡Dijo que sí!"+(d.nombre?" "+d.nombre:""))+"&body="+encodeURIComponent(cuerpo)}
 function calLink(d){
-  var p=function(x){return String(x).padStart(2,"0")};
   var ini=d.fecha.replace(/-/g,"")+"T"+d.hora.replace(":","")+"00";
   var f=new Date(d.fecha+"T"+d.hora);f.setHours(f.getHours()+2);
-  var fin=f.getFullYear()+p(f.getMonth()+1)+p(f.getDate())+"T"+p(f.getHours())+p(f.getMinutes())+"00";
+  var fin=f.getFullYear()+p2(f.getMonth()+1)+p2(f.getDate())+"T"+p2(f.getHours())+p2(f.getMinutes())+"00";
   return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Salida con "+CONFIG.tuNombre)+"&dates="+ini+"/"+fin+"&location="+encodeURIComponent(d.lugar+" "+d.direccion+" Rancagua")}
 
 function confirmar(){
   var d=datos();
-  if(d.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){alert("Escribe un correo válido");return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){alert("Escribe tu correo para poder confirmar");return}
   $("cal").href=calLink(d);
   if(!CONFIG.endpoint){
     $("okmsg").innerHTML="Se abrió tu correo con la respuesta lista. Solo falta que le des a enviar. Si no se abrió, <a href='"+mailLink(d)+"'>toca aquí</a>.";
     go(5);location.href=mailLink(d);return}
   var b=$("conf");b.disabled=true;b.textContent="Enviando…";
   fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
-    body:JSON.stringify({_subject:"¡Dijo que sí!"+(d.nombre?" "+d.nombre:""),nombre:d.nombre,email:d.email||undefined,plan:d.plan,lugar:d.lugar,direccion:d.direccion,mapa:d.mapa,fecha:d.fecha,hora:d.hora})})
+    body:JSON.stringify({_subject:"¡Dijo que sí!"+(d.nombre?" "+d.nombre:""),nombre:d.nombre,email:d.email,plan:d.plan,lugar:d.lugar,direccion:d.direccion,mapa:d.mapa,fecha:d.fecha,hora:d.hora})})
   .then(function(r){if(!r.ok)throw 0;$("okmsg").textContent="Ya me llegó tu respuesta.";go(5)})
   .catch(function(){go(6)})
   .then(function(){b.disabled=false;b.textContent="Confirmar"});
